@@ -45,13 +45,6 @@ EUC-KR에 포함되지 않은 문자는 발송되지 않습니다.
 |---	|---	|
 | 호출 URL 	|  https://api.apistore.co.kr/ppurio/{apiVersion}/message/sms/{client_id}	| 
 
-
-
-| 기본정보 | /sms/{client_id} |
-| --- | --- |
-| 호출 URL | dsf |
-
-
 ### SMS Request Parameter
 | **Element** | **Type** | **Optional** | **Description** |
 | --- | --- | --- | --- |
