@@ -1,106 +1,31 @@
-#  대용량SMS서비스 API
 
-# 사용자 가이드
+##  대용량SMS서비스 API
 
-
-
-
-
-
-
-
-
-
-
-**2018.01**
-
-
-
-**Copyright 2015 KTH Corp. All Rights Reserved**
-
-##
-
-**변경내역**
-
-| **작성일자** | **버전** | **변경사항** |
-| --- | --- | --- |
-| 2013.03.14 | 1.0 | 배포 |
-| 2013.04.19 | 1.1 | 사용예제 업데이트 |
-| 2013.05.07 | 1.2 | report 기능 수정 |
-| 2013.05.29 | 1.3 | send\_time 형식 수정 |
-| 2013.07.19 | 1.4 | BaseURL 변경 |
-| 2013.12.20 | 1.5 | MMS 예제 수정 등 |
-| 2014.01.27 | 1.6 | 에러 코드 업데이트 |
-| 2015.08.05 | 1.7 | 에러 코드 업데이트 |
-| 2015.09.17 | 1.8 | 발신번호 등록 기능 추가 |
-| 2015.10.30 | 1.9 | 발신번호관련 에러 코드 업데이트 |
-| 2016.04.27 | 2.0 | SMS 발송 설명 문구 추가 |
-| 2016.07.05 | 2.1 | SMS Byte 업데이트 |
-| 2016.10.07 | 2.2 | 에러 코드 업데이트 |
-| 2016.11.03 | 2.3 | URL변경(io \&gt; co.kr) |
-| 2017.06.15 | 2.4 | 발신번호 등록 API 기존,신규 내용 추가 |
-| 2017.07.05 | 2.5 | 발신번호 신규 API 적용. |
-| 2017.08.16 | 2.6 | 발신번호 등록/인증 API 오류값 추가 |
-| 2018.01.08 | 2.7 | MMS API 이미지 다중 첨부 파라미터 추가 |
-
-## [목 차]
-
-1        범위(Scope)        5
-
-2        개요        6
-
-2.1        API 목록        6
-
-2.2        인증        6
-
-2.3        공통 정의 사항        6
-
-3        API 정의        7
-
-3.1        SMS API        7
-
-3.2        LMS API        8
-
-3.3        MMS API        10
-
-3.4        Report 조회        11
-
-3.5 발신번호 등록/인증………………………………………………………………………………………………………………11
-
-3.6        발신번호 리스트 조회        12
-
-4        Test Summary        15
-
-5        발신번호 등록 규칙        16
-
-6        코드 및 메시지 정의        16
-
-6.1        Appendix Report Code        16
-
-1. 1범위(Scope)
-
+### 범위(Scope)
 - 본 규격서는 HTTP 프로토콜을 기반으로 작성되었습니다.
 - 본 규격서는 Message 전송에 대한 규격을 정의하고 있습니다.
 
-1. 2개요
-  1. 2.1API 목록
-
+### API 목록
 | **종류** | **API** | **기능** |
 | --- | --- | --- |
-| **SMS** | /sms/{client\_id} | SMS 전송 기능 |
-| **LMS** | /lms/{client\_id} | LMS 전송 기능 |
-| **MMS** | /mms/{client\_id} | MMS 전송 기능 |
-| **Report** | /report/{client\_id} | Report 조회 기능 |
-| **발신번호** | /sendnumber/save/{client\_id} | 발신번호 등록/인증 |
-| /sendnumber/list/{client\_id} | 등록한 발신번호 리스트 조회 기능 |
+| URL| http://api.apistore.co.kr/ppurio/{AppVersion} | Default = 1 |
+| SMS | {URL}+/message/**sms**/{client_id} | SMS 전송 기능 |
+| LMS | {URL}+/message/**lms**/{client_id} | LMS 전송 기능 |
+| MMS | {URL}+/message/**mms**/{client_id} | MMS 전송 기능 |
+| Report | {URL}+/message/**report**/{client_id} | Report 조회 기능 |
+| 잔액조회 | {URL}+/message/balance/{client_id}/{balance_date} | 잔액조회 |
+| 충전금액 조회 서비스| {URL}+/message/deposit_date/{client_id} | 잔액조회 |
+| 발신번호등록 | {URL}+/sendnumber/save/{client_id} | 발신번호 등록/인증 |
+| 발신번호조회 | {URL}+/sendnumber/list/{client_id} | 등록한 발신번호 리스트 조회 기능 |
 
 1.
   1. 2.2인증
 
 - 구매 시 발급받은 Key의 코드값을 헤더 &quot;x-waple-authorization&quot;의 값으로 설정
 
-| x-waple-authorization:MS0xMzY1NjY2MTAyNDk0LTA2MWE4ZDgyLTZhZmMtNGU5OS05YThkLTgyNmFmYzVlOTkzZQ== |
-| --- |
+    x-waple-authorization:MS0xMzY1NjY2MTAyNDk0LTA2MWE4ZDgyLTZhZmMtNGU5OS05YThkLTgyNmFmYzVlOTkzZQ== 
+    
+
 
 1.
   1. 2.3공통 정의 사항
@@ -414,3 +339,5 @@ x-waple-authorization:MS0xMzY1NjY2MTAyDk0LTA2MWE4ZDgyLTZhZmMtNGU5OS05YThkLTgyNmF
 | 9908 | PHONE, FAX 선불사용자 제한기능 |
 | 9090 | 기타에러 |
 | -1 | 잘못된 데이터 형식, 발송오류 |
+
+
